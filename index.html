@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Card Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@600&family=Mountains+of+Christmas:wght@700&family=Dancing+Script:wght@700&family=Nunito:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+ <nav>
+  <button data-p="p1"><b>🖼️</b>Templates</button>
+  <button data-p="p2"><b>💌</b>Greetings</button>
+  <button data-p="p3"><b>🔤</b>Fonts</button>
+  <button data-p="p4"><b>🎨</b>Colours</button>
+  <button data-p="p5"><b>🎄</b>Decorate</button>
+ </nav>
+ <aside id="drawer">
+  <div class="pane" id="p1"><h2>Tap a template</h2><label class="up">🖼️ Use your own photo as a design<input id="bg" type="file" accept="image/*" hidden></label><div class="grid" id="tpl"></div></div>
+  <div class="pane" id="p2"><h2>Write your own</h2>
+   <input id="to" placeholder="To" maxlength="22"><input id="from" placeholder="From" maxlength="22">
+   <textarea id="msg" rows="3" maxlength="160">Wishing you joy, peace and a sparkling New Year!</textarea>
+   <h2>Or choose a greeting</h2><div id="gl"></div></div>
+  <div class="pane" id="p3"><h2>Title and font</h2><input id="title" value="Merry Christmas" maxlength="26">
+   <label>Text size <input type="range" id="size" min="0.7" max="1.35" step="0.05" value="1"></label><div class="grid" id="fonts"></div></div>
+  <div class="pane" id="p4"><h2>Colour themes</h2><div class="grid" id="themes"></div>
+   <h2 style="margin-top:12px">Your own colours</h2><label>Paper<input type="color" id="c1"></label><label>Ribbon<input type="color" id="c2"></label><label>Text<input type="color" id="ct"></label></div>
+  <div class="pane" id="p5"><h2>Tap to add, drag to move</h2><label class="up">📷 Add photo<input type="file" accept="image/*" hidden></label><div class="grid" id="stk"></div>
+   <button id="undo">Remove last</button> <label><input type="checkbox" id="snow" checked style="width:auto"> Snow</label></div>
+ </aside>
+ <div id="stage"><div id="float"><div id="book">
+   <canvas id="right" width="600" height="800"></canvas>
+   <canvas id="pop" width="600" height="440"></canvas>
+   <div id="cover"><canvas id="front" width="600" height="800"></canvas><canvas id="left" width="600" height="800"></canvas></div>
+ </div></div></div>
+ <aside id="rail"><label class="up">📷 Add photo<input type="file" accept="image/*" hidden></label><div id="stk2"></div><button id="big">➕ Bigger</button><button id="small">➖ Smaller</button></aside>
+</div>
+<div id="bar"><button id="toggle">📖 Open card</button><button id="music">🔇 Music off</button><button id="save">⬇ Save</button></div>
+<script src="script.js"></script>
+</body>
+</html>
